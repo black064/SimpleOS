@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Prepara a sessão live: gera locales e cria o usuário "live".
+set -euo pipefail
+
+locale-gen
+
+if ! id live &>/dev/null; then
+  useradd --create-home --user-group \
+          --groups wheel,audio,video,storage,optical,network \
+          --shell /bin/bash --comment "SimpleOS Live" live
+  passwd --delete live
+fi
+
+# garante home/skel mesmo que o usuário já exista
+cp -aT /etc/skel /home/live
+chown -R live:live /home/live

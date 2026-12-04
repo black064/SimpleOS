@@ -1,0 +1,13 @@
+[Unit]
+Description=SimpleOS: preparar sessão live (locales e usuário)
+ConditionPathExists=/run/archiso
+After=local-fs.target
+Before=display-manager.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/simpleos-live-setup
+
+[Install]
+WantedBy=multi-user.target
