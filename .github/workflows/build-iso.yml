@@ -28,6 +28,18 @@ jobs:
             bash scripts/build-iso.sh 2>&1 | tee /src/out/build.log
             status=${PIPESTATUS[0]}
             set -e
+            {
+              echo "===== DIAGNOSTICO ====="
+              echo "--- boot da ISO ---"
+              ls -lh build/work/iso/arch/boot/x86_64/ 2>&1
+              echo "--- initramfs no sistema ---"
+              ls -lh build/work/x86_64/airootfs/boot/ 2>&1
+              echo "--- grub.cfg ---"
+              cat build/profile/grub/grub.cfg 2>&1
+              echo "--- mkinitcpio e erros no log ---"
+              grep -n -i -E "mkinitcpio|Image generation|Hook|ERROR|WARNING" /src/out/build.log | tail -n 60
+              echo "===== FIM DO DIAGNOSTICO ====="
+            } 2>&1 | tee /src/out/diagnostico.txt
             if [ "$status" -eq 0 ]; then cp build/out/* /src/out/; fi
             exit "$status"
           '
