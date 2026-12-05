@@ -2,6 +2,7 @@
 
 | Pacote | Para quê |
 |---|---|
+| grub | exigido pelo mkarchiso para o boot UEFI (`uefi.grub`) |
 | archiso | `mkarchiso`, perfil releng, `run_archiso` |
 | base-devel, git | compilar PKGBUILDs (`make repo`) |
 | qemu-desktop, edk2-ovmf | testar a ISO em VM (`make vm`) |
@@ -11,7 +12,7 @@
 Requisitos: ~15 GB livres em disco, acesso à internet (mirrors do Arch), root para `mkarchiso`.
 
 ```
-sudo pacman -S --needed archiso base-devel git qemu-desktop edk2-ovmf shellcheck
+sudo pacman -S --needed archiso grub base-devel git qemu-desktop edk2-ovmf shellcheck
 ```
 
 ## Pendências conhecidas

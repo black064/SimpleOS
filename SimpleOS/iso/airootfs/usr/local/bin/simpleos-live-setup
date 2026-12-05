@@ -1,27 +1,4 @@
 #!/usr/bin/env bash
-# Prepara a sessão live: cria o usuário "live" (senha: live) e gera os locales.
-# O usuário é criado PRIMEIRO; falha em locale-gen não impede o login.
-set -uo pipefail
-
-log() { echo "simpleos-live-setup: $*"; }
-
-# Só usa grupos que existem nesta instalação (evita falha do useradd).
-groups=()
-for g in wheel audio video storage optical network; do
-  getent group "$g" >/dev/null && groups+=("$g")
-done
-group_list="$(IFS=,; echo "${groups[*]}")"
-
-if ! id live &>/dev/null; then
-  useradd --create-home --user-group --groups "$group_list" \
-          --shell /bin/bash --comment "SimpleOS Live" live \
-    || { log "ERRO: useradd falhou"; exit 1; }
-fi
-echo 'live:live' | chpasswd || { log "ERRO: chpasswd falhou"; exit 1; }
-
-cp -aT /etc/skel /home/live || log "aviso: cópia do skel falhou"
-chown -R live:live /home/live
-
-locale-gen || log "aviso: locale-gen falhou"
-log "usuário live pronto"
+# Sessão live: gera os locales (pt_BR, en_US, es_ES). O usuário "live" já vem na ISO.
+locale-gen || echo "simpleos-live-setup: aviso: locale-gen falhou"
 exit 0

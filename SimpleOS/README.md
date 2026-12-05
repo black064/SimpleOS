@@ -7,12 +7,14 @@ Distribuição Linux baseada em Arch Linux, com KDE Plasma personalizado, instal
 ## Como compilar (em uma máquina Arch Linux)
 
 ```
-sudo pacman -S --needed archiso base-devel git qemu-desktop edk2-ovmf
+sudo pacman -S --needed archiso grub base-devel git qemu-desktop edk2-ovmf
 make check      # valida os scripts
 make iso        # gera build/out/simpleos-AAAA.MM.DD-x86_64.iso (+ .sha256)
 make vm         # testa em QEMU/UEFI
 make vm-bios    # testa em QEMU/BIOS
 ```
+
+Login no live: usuário `live`, senha `live` (a sessão entra sozinha, sem pedir).
 
 ## O que testar na Etapa 1
 1. `make vm`: aparece o menu GRUB com "SimpleOS Live".
@@ -21,4 +23,5 @@ make vm-bios    # testa em QEMU/BIOS
 4. `make vm-bios` também inicializa (syslinux).
 
 ## Estrutura
+Compilação sem Arch: veja `.github/workflows/build-iso.yml` (GitHub Actions).
 Veja `documentation/DEPENDENCIES.md`. O perfil está em `iso/`; os scripts, em `scripts/`.
